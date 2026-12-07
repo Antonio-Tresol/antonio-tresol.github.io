@@ -327,6 +327,14 @@ function ItemCard({ item }) {
 // "now / before" split, and the fellowships read as single lines.
 const EXPERIENCE = [
   {
+    dates: "Dec 2026 – present",
+    title: (
+      <>
+        Member of Technical Staff, <InlineLink href="https://www.apolloresearch.ai/">Apollo Research</InlineLink>.
+      </>
+    ),
+  },
+  {
     dates: "Sep – Dec 2026",
     title: (
       <>
@@ -345,7 +353,7 @@ const EXPERIENCE = [
     ),
   },
   {
-    dates: "May 2025 – present",
+    dates: "May 2025 – Nov 2026",
     title: (
       <>
         Lead AI Engineer (Contract), <InlineLink href="https://www.colibrigroup.com/">Colibri Group</InlineLink>.
@@ -355,7 +363,7 @@ const EXPERIENCE = [
       "Building, evaluating and monitoring long-running agentic AI systems and search engines, red-teaming, evaluation infrastructure and AI enablement. AWS 2026 Champions Award for the work on Agent Hub, a platform for building agents running on AWS Agent Core.",
   },
   {
-    dates: "May 2025 – present",
+    dates: "May 2025 – Nov 2026",
     title: "Lead AI/ML Engineer, crss.io.",
     note:
       (
@@ -553,7 +561,7 @@ function AboutPanel() {
         <Portrait />
         <div style={{ flex: "1 1 320px" }}>
           <P lead style={{ color: palette.text, marginBottom: "18px" }}>
-            Independent researcher and AI/ML engineer. Working on building,
+            AI research and engineering. Working on building,
             monitoring and evaluating agentic AI systems at scale and figuring
             out how to make sure they are safe and ethical through
             interpretability, evals, control and alignment.
@@ -680,7 +688,7 @@ export function HomePage() {
         />
         <H1>Antonio Badilla-Olivas</H1>
         <P lead style={{ color: palette.text, marginTop: "6px", marginBottom: 0 }}>
-          Independent researcher and AI/ML engineer. Main interests are in
+          AI research and engineering. Main interests are in
           technical AI safety, interpretability and eliciting excellent
           autonomous work from AIs.
         </P>
