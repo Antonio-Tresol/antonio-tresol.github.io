@@ -126,6 +126,16 @@ const items = [
   {
     category: "building",
     label: "AI safety · AI control",
+    updated: "Nov 2026",
+    title: "hyoshigi: AI-control monitors without a framework",
+    blurb:
+      "A Python library of AI-control monitors that needs no agent framework. A monitor rates each action an agent proposes against the trajectory it would join, before the action runs, and returns a suspicion score from 0 to 1. It ships three kinds of monitor and ways to combine them: ensembles, cascades and calibrated thresholds. Refusals and unreadable replies fail closed, at the top score. Released on PyPI.",
+    primary: { href: "https://omamori-lab.github.io/hyoshigi/", label: "Read the docs" },
+    secondary: { href: "https://github.com/omamori-lab/hyoshigi", label: "github" },
+  },
+  {
+    category: "building",
+    label: "AI safety · AI control",
     updated: "Oct 2026",
     title: "langchain-sync-monitors: control monitors for LangChain agents",
     blurb:
