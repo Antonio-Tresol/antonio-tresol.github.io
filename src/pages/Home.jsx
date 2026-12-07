@@ -579,10 +579,9 @@ function AboutPanel() {
         <Portrait />
         <div style={{ flex: "1 1 320px" }}>
           <P lead style={{ color: palette.text, marginBottom: "18px" }}>
-            AI research and engineering. Working on building,
-            monitoring and evaluating agentic AI systems at scale and figuring
-            out how to make sure they are safe and ethical through
-            interpretability, evals, control and alignment.
+            AI research and engineering. Figuring out how to make sure AI
+            systems are safe and ethical through interpretability, evals,
+            control and alignment.
           </P>
           <P style={{ marginBottom: 0 }}>
             If you are working on safe and ethical AI, let's connect.
