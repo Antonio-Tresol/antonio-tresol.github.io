@@ -58,6 +58,7 @@ export function H2({ children, style, id }) {
 export function P({ children, style, lead = false }) {
   return (
     <p
+      className={lead ? "lead" : undefined}
       style={{
         fontFamily: fonts.body,
         fontSize: lead ? "20px" : "17px",
@@ -91,9 +92,10 @@ export function Label({ children, style }) {
   );
 }
 
-export function Mono({ children, style }) {
+export function Mono({ children, style, className }) {
   return (
     <span
+      className={className}
       style={{
         fontFamily: fonts.mono,
         fontSize: "11px",
@@ -167,10 +169,10 @@ export function InlineLink({ href, children, style, arrow }) {
     >
       {children}
       {showArrow === "out" && (
-        <>
+        <span className="arrow-out">
           {" "}
           <Arrow size={10} color={palette.accent} direction="out" />
-        </>
+        </span>
       )}
       {showArrow === "right" && (
         <>

@@ -254,11 +254,29 @@ function ItemCard({ item }) {
   return (
     <article className="catalogue-row">
       <div>
-        <Label style={{ marginBottom: "6px", color: palette.highlight }}>{item.label}</Label>
+        {(() => {
+          const [domain, ...rest] = item.label.split(" · ");
+          return (
+            <Label style={{ marginBottom: "6px", color: palette.highlight }}>
+              <span style={{ display: "block" }}>{domain}</span>
+              {rest.length > 0 && (
+                <span style={{ display: "block", color: palette.muted }}>{rest.join(" · ")}</span>
+              )}
+            </Label>
+          );
+        })()}
         <Mono style={{ display: "block", lineHeight: 1.6 }}>
-          {item.given
-            ? `given ${item.given}${item.venue ? ` · ${item.venue}` : ""}`
-            : `${item.role ? `${item.role} · ` : ""}updated ${updatedLabel(item)}`}
+          {(item.given
+            ? [`given ${item.given}`, item.venue]
+            : [item.role, `updated ${updatedLabel(item)}`]
+          )
+            .filter(Boolean)
+            .map((seg, i, all) => (
+              <span key={seg} className="nowrap">
+                {seg}
+                {i < all.length - 1 ? " ·" : ""}{" "}
+              </span>
+            ))}
           {/* A DOI is an identifier, not an action, so it sits with the date
               rather than competing for one of the two link slots below. */}
           {item.doi && (
@@ -286,7 +304,7 @@ function ItemCard({ item }) {
                 width: "100%",
                 aspectRatio: "16 / 9",
                 objectFit: "cover",
-                borderRadius: "6px",
+                borderRadius: "2px",
                 border: `1px solid ${palette.border}`,
               }}
             />
@@ -294,20 +312,23 @@ function ItemCard({ item }) {
         )}
         <h3
           style={{
-            fontFamily: fonts.display,
-            fontSize: "20px",
-            fontWeight: 500,
-            lineHeight: 1.3,
+            fontFamily: fonts.body,
+            fontSize: "21px",
+            fontWeight: 600,
+            lineHeight: 1.28,
             color: palette.text,
-            letterSpacing: "-0.01em",
+            letterSpacing: "-0.005em",
             marginBottom: "10px",
           }}
         >
           {item.title}
         </h3>
         <P style={{ marginBottom: "14px" }}>{item.blurb}</P>
-        <Mono>
-          <InlineLink href={item.primary.href} arrow="right">
+        <Mono className="links">
+          <InlineLink
+            href={item.primary.href}
+            arrow={item.primary.href.startsWith("http") ? undefined : "right"}
+          >
             {item.primary.label}
           </InlineLink>
           {item.secondary && (
@@ -469,16 +490,9 @@ const EDUCATION = [
 // text wraps under the date instead of squeezing beside it.
 function DatedRow({ dates, title, note }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "4px 18px",
-        alignItems: "baseline",
-      }}
-    >
-      <Mono style={{ flex: "0 0 150px" }}>{dates}</Mono>
-      <P style={{ flex: "1 1 320px", marginBottom: 0, lineHeight: 1.6 }}>
+    <div className="dated-row">
+      <Mono style={{ lineHeight: 1.9 }}>{dates}</Mono>
+      <P style={{ marginBottom: 0, lineHeight: 1.6 }}>
         <span style={{ fontWeight: 600, color: palette.text }}>{title}</span>{" "}
         {note}
       </P>
@@ -523,23 +537,8 @@ function Portrait() {
           width: "128px",
           height: "128px",
           objectFit: "cover",
-          borderRadius: "12px",
+          borderRadius: "2px",
           border: `1px solid ${palette.border}`,
-        }}
-      />
-      <img
-        src="/avatar.jpg"
-        alt="A sunflower painted in thick strokes of yellow on blue"
-        style={{
-          position: "absolute",
-          right: "-14px",
-          bottom: "-14px",
-          width: "52px",
-          height: "52px",
-          objectFit: "cover",
-          borderRadius: "50%",
-          border: `3px solid ${palette.bg}`,
-          boxShadow: `0 0 0 1px ${palette.border}`,
         }}
       />
     </div>
@@ -548,7 +547,7 @@ function Portrait() {
 
 function AboutPanel() {
   return (
-    <div style={{ marginTop: "4px" }}>
+    <div className="prose-links" style={{ marginTop: "4px" }}>
       <div
         style={{
           display: "flex",
@@ -612,10 +611,12 @@ function TabBar({ active, onSelect }) {
     <div
       role="tablist"
       aria-label="Sections of work"
+      className="tabbar"
       style={{
         display: "flex",
-        flexWrap: "wrap",
-        gap: "28px",
+        flexWrap: "nowrap",
+        overflowX: "auto",
+        gap: "0 24px",
         borderBottom: `1px solid ${palette.border}`,
         marginBottom: "28px",
       }}
@@ -681,8 +682,7 @@ export function HomePage() {
             height: "auto",
             aspectRatio: "1200 / 509",
             objectFit: "cover",
-            borderRadius: "12px",
-            border: `1px solid ${palette.border}`,
+            borderRadius: "2px",
             marginBottom: "36px",
           }}
         />
@@ -692,17 +692,17 @@ export function HomePage() {
           technical AI safety, interpretability and eliciting excellent
           autonomous work from AIs.
         </P>
-        <Mono style={{ display: "block", marginTop: "18px" }}>
+        <Mono
+          className="contact"
+          style={{ display: "flex", flexWrap: "wrap", gap: "4px 18px", marginTop: "18px" }}
+        >
           <InlineLink href="https://scholar.google.com/citations?user=FNKdUJkAAAAJ&hl=en">
             Google Scholar
           </InlineLink>
-          {"   ·   "}
           <InlineLink href="https://www.linkedin.com/in/antonio-badilla-olivas/">
             LinkedIn
           </InlineLink>
-          {"   ·   "}
           <InlineLink href="https://github.com/Antonio-Tresol">GitHub</InlineLink>
-          {"   ·   "}
           <InlineLink href="mailto:antonio1dbo@gmail.com">
             antonio1dbo@gmail.com
           </InlineLink>
@@ -746,7 +746,8 @@ export function HomePage() {
               height: "10px",
               borderRadius: "50%",
               background: palette.gold,
-              boxShadow: `0 0 0 3px ${palette.navy}`,
+              border: `3px solid ${palette.navy}`,
+              flexShrink: 0,
             }}
           />
           <Mono>

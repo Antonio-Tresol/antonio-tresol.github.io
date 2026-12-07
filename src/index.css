@@ -105,3 +105,85 @@ a.link-plain:hover svg[data-arrow="out"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Line breaking: keep labels, dates and links whole; balance short lines. */
+.nowrap,
+.contact a {
+  white-space: nowrap;
+}
+
+h1,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* The intro sentence breathes: no rule above the first entry. */
+.catalogue-row:first-child {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+.links a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+/* About uses the same grid as the catalogue, so text does not shift between tabs. */
+.dated-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 2px 32px;
+  align-items: baseline;
+}
+
+/* In running prose, links rest on a faint gold underline instead of an arrow. */
+.prose-links a.link-plain {
+  background-image: linear-gradient(rgba(198, 153, 49, 0.5), rgba(198, 153, 49, 0.5));
+  background-size: 100% 1px;
+}
+
+.prose-links a.link-plain:hover {
+  background-image: linear-gradient(#a0731b, #a0731b);
+}
+
+.prose-links a.link-plain .arrow-out {
+  display: none;
+}
+
+.tabbar {
+  scrollbar-width: none;
+}
+
+.tabbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabbar button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .lead {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+  }
+
+  .tabbar {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+
+  .tabbar button {
+    font-size: 12px !important;
+  }
+
+  .dated-row {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 10px;
+  }
+}

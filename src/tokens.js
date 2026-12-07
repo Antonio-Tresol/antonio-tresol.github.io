@@ -19,7 +19,8 @@ export const palette = {
 };
 
 export const fonts = {
-  display: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  // Headings share the body serif: one serif and one mono across the site.
+  display: "'Source Serif 4', Georgia, 'Times New Roman', serif",
   body: "'Source Serif 4', Georgia, 'Times New Roman', serif",
   mono: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace",
 };
