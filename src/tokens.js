@@ -1,17 +1,18 @@
-// Design tokens shared with the gemma3-refusal-axis explainer site so the
-// personal page reads as part of the same family. Single clay-orange accent,
-// neutral surfaces, near-black text on light grey background.
+// Design tokens. Colours come from the sunflower painting on the site
+// (public/sunflowers.jpg): night-navy ink on a white page, with the
+// painting's ochre gold as the single accent for arrows and the active tab.
+// The ochre is darker than the painted petals so it stays visible on white.
 
 export const palette = {
-  bg: "#F4F4F4",
+  bg: "#FFFFFF",
   surface: "#FFFFFF",
-  surfaceAlt: "#FAFAFA",
-  border: "#E5E5E5",
-  text: "#0A0A0A",
-  body: "#262626",
-  muted: "#737373",
-  orange: "#CC785C",
-  highlight: "#457b9d",
+  surfaceAlt: "#F8F9FB",
+  border: "#E3E6EE",
+  text: "#141B33",
+  body: "#2A3150",
+  muted: "#6B7088",
+  accent: "#A0731B",
+  highlight: "#3C4A6B",
 };
 
 export const fonts = {

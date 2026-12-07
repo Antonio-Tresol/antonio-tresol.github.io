@@ -8,8 +8,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #f4f4f4;
-  color: #262626;
+  background: #ffffff;
+  color: #2a3150;
   font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -60,6 +60,6 @@ a.link-plain:hover svg[data-arrow="out"] {
 }
 
 .hover-card:hover {
-  border-color: #0a0a0a;
-  box-shadow: 0 4px 18px rgba(10, 10, 10, 0.06);
+  border-color: #141b33;
+  box-shadow: 0 4px 18px rgba(20, 27, 51, 0.08);
 }

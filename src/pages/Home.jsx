@@ -636,7 +636,7 @@ function TabBar({ active, onSelect }) {
               marginBottom: "-1px",
               background: "none",
               border: "none",
-              borderBottom: `2px solid ${selected ? palette.orange : "transparent"}`,
+              borderBottom: `2px solid ${selected ? palette.accent : "transparent"}`,
               color: selected ? palette.text : palette.muted,
               fontWeight: selected ? 600 : 500,
               cursor: "pointer",

@@ -169,13 +169,13 @@ export function InlineLink({ href, children, style, arrow }) {
       {showArrow === "out" && (
         <>
           {" "}
-          <Arrow size={10} color={palette.orange} direction="out" />
+          <Arrow size={10} color={palette.accent} direction="out" />
         </>
       )}
       {showArrow === "right" && (
         <>
           {" "}
-          <Arrow size={10} color={palette.orange} direction="right" />
+          <Arrow size={10} color={palette.accent} direction="right" />
         </>
       )}
     </a>
