@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import {
   Section,
   H1,
@@ -272,10 +272,14 @@ function ItemCard({ item }) {
           )
             .filter(Boolean)
             .map((seg, i, all) => (
-              <span key={seg} className="nowrap">
-                {seg}
-                {i < all.length - 1 ? " ·" : ""}{" "}
-              </span>
+              // The space sits outside the span, so the row can break between
+              // segments but never inside one.
+              <Fragment key={seg}>
+                <span className="nowrap">
+                  {seg}
+                  {i < all.length - 1 ? " ·" : ""}
+                </span>{" "}
+              </Fragment>
             ))}
           {/* A DOI is an identifier, not an action, so it sits with the date
               rather than competing for one of the two link slots below. */}
@@ -539,6 +543,21 @@ function Portrait() {
           objectFit: "cover",
           borderRadius: "2px",
           border: `1px solid ${palette.border}`,
+        }}
+      />
+      <img
+        src="/avatar.jpg"
+        alt="A sunflower painted in thick strokes of yellow on blue"
+        style={{
+          position: "absolute",
+          right: "-14px",
+          bottom: "-14px",
+          width: "52px",
+          height: "52px",
+          objectFit: "cover",
+          borderRadius: "50%",
+          border: `3px solid ${palette.bg}`,
+          boxShadow: `0 0 0 1px ${palette.border}`,
         }}
       />
     </div>
