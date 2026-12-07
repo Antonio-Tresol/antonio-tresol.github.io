@@ -283,7 +283,21 @@ function ItemCard({ item }) {
           marginBottom: "8px",
         }}
       >
-        <Label style={{ marginBottom: 0 }}>{item.label}</Label>
+        <Label style={{ marginBottom: 0, color: palette.highlight }}>
+          <span
+            aria-hidden="true"
+            style={{
+              display: "inline-block",
+              width: "6px",
+              height: "6px",
+              borderRadius: "50%",
+              background: palette.gold,
+              marginRight: "8px",
+              verticalAlign: "1px",
+            }}
+          />
+          {item.label}
+        </Label>
         <Mono style={{ fontSize: "11px" }}>
           {item.given
             ? `given ${item.given}${item.venue ? ` · ${item.venue}` : ""}`
@@ -721,6 +735,7 @@ export function HomePage() {
 
       <Section style={{ marginTop: "24px", marginBottom: "80px" }}>
         <TabBar active={active} onSelect={selectTab} />
+        <div key={active} className="fade-in">
         {active === "about" ? (
           <AboutPanel />
         ) : (
@@ -735,6 +750,33 @@ export function HomePage() {
             </div>
           </>
         )}
+        </div>
+      </Section>
+
+      <Section style={{ marginBottom: "48px" }}>
+        <footer
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            paddingTop: "18px",
+            borderTop: `1px solid ${palette.border}`,
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: "10px",
+              height: "10px",
+              borderRadius: "50%",
+              background: palette.gold,
+              boxShadow: `0 0 0 3px ${palette.navy}`,
+            }}
+          />
+          <Mono style={{ fontSize: "11px" }}>
+            Antonio Badilla-Olivas · updated {__BUILD_DATE__}
+          </Mono>
+        </footer>
       </Section>
     </>
   );

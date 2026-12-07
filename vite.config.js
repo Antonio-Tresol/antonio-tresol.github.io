@@ -6,6 +6,12 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   base: "/",
+  // Month and year of the build, shown in the footer.
+  define: {
+    __BUILD_DATE__: JSON.stringify(
+      new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+    ),
+  },
   server: {
     port: 4003,
   },

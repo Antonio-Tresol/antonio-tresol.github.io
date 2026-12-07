@@ -29,7 +29,7 @@ p {
 a.link-plain {
   color: inherit;
   text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: linear-gradient(#a0731b, #a0731b);
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
@@ -60,6 +60,34 @@ a.link-plain:hover svg[data-arrow="out"] {
 }
 
 .hover-card:hover {
-  border-color: #141b33;
-  box-shadow: 0 4px 18px rgba(20, 27, 51, 0.08);
+  border-color: #c69931;
+  box-shadow: 0 4px 18px rgba(198, 153, 49, 0.14);
+}
+
+/* Highlighted text takes the painting's gold, washed out so it stays readable. */
+::selection {
+  background: #f5e7b8;
+  color: #141b33;
+}
+
+/* Cards fade in when the tab changes, so the switch reads as one motion. */
+.fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
 }

@@ -12,6 +12,9 @@ export const palette = {
   body: "#2A3150",
   muted: "#6B7088",
   accent: "#A0731B",
+  gold: "#C69931",
+  goldWash: "#F5E7B8",
+  navy: "#1D2C4C",
   highlight: "#3C4A6B",
 };
 
