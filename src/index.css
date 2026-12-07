@@ -61,7 +61,6 @@ a.link-plain:hover svg[data-arrow="out"] {
 
 .hover-card:hover {
   border-color: #c69931;
-  box-shadow: 0 4px 18px rgba(198, 153, 49, 0.14);
 }
 
 /* Highlighted text takes the painting's gold, washed out so it stays readable. */
@@ -89,5 +88,20 @@ a.link-plain:hover svg[data-arrow="out"] {
 @media (prefers-reduced-motion: reduce) {
   .fade-in {
     animation: none;
+  }
+}
+
+/* Catalogue rows: margin column for label and date, wide column for the work. */
+.catalogue-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 28px 0;
+  border-top: 1px solid #e3e6ee;
+}
+
+@media (max-width: 640px) {
+  .catalogue-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

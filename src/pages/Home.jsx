@@ -249,100 +249,76 @@ function readTabFromHash() {
 }
 
 function ItemCard({ item }) {
+  // A catalogue row, not a card: hairline above, label and date in a narrow
+  // margin column, the work itself in the wide column.
   return (
-    <Card as="article" style={{ padding: "24px 28px" }}>
-      {item.image && (
-        <a
-          href={item.primary.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: "block", marginBottom: "18px" }}
-        >
-          <img
-            src={item.image.src}
-            alt={item.image.alt}
-            loading="lazy"
-            style={{
-              display: "block",
-              width: "100%",
-              aspectRatio: "16 / 9",
-              objectFit: "cover",
-              borderRadius: "8px",
-              border: `1px solid ${palette.border}`,
-            }}
-          />
-        </a>
-      )}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: "10px",
-          marginBottom: "8px",
-        }}
-      >
-        <Label style={{ marginBottom: 0, color: palette.highlight }}>
-          <span
-            aria-hidden="true"
-            style={{
-              display: "inline-block",
-              width: "6px",
-              height: "6px",
-              borderRadius: "50%",
-              background: palette.gold,
-              marginRight: "8px",
-              verticalAlign: "1px",
-            }}
-          />
-          {item.label}
-        </Label>
-        <Mono style={{ fontSize: "11px" }}>
+    <article className="catalogue-row">
+      <div>
+        <Label style={{ marginBottom: "6px", color: palette.highlight }}>{item.label}</Label>
+        <Mono style={{ display: "block", lineHeight: 1.6 }}>
           {item.given
             ? `given ${item.given}${item.venue ? ` · ${item.venue}` : ""}`
             : `${item.role ? `${item.role} · ` : ""}updated ${updatedLabel(item)}`}
           {/* A DOI is an identifier, not an action, so it sits with the date
-              rather than competing for one of the two link slots below. Those
-              slots are spent on "read this" and "the code"; a card that happens
-              to have a writeup should not thereby lose its DOI. */}
+              rather than competing for one of the two link slots below. */}
           {item.doi && (
             <>
-              {" · "}
-              <InlineLink href={`https://doi.org/${item.doi}`}>
-                {item.doi}
-              </InlineLink>
+              <br />
+              <InlineLink href={`https://doi.org/${item.doi}`}>{item.doi}</InlineLink>
             </>
           )}
         </Mono>
       </div>
-      <h3
-        style={{
-          fontFamily: fonts.display,
-          fontSize: "22px",
-          fontWeight: 600,
-          color: palette.text,
-          letterSpacing: "-0.01em",
-          marginBottom: "10px",
-        }}
-      >
-        {item.title}
-      </h3>
-      <P style={{ marginBottom: "16px" }}>{item.blurb}</P>
-      <Mono>
-        <InlineLink href={item.primary.href} arrow="right">
-          {item.primary.label}
-        </InlineLink>
-        {item.secondary && (
-          <>
-            {"   ·   "}
-            <InlineLink href={item.secondary.href}>
-              {item.secondary.label}
-            </InlineLink>
-          </>
+      <div>
+        {item.image && (
+          <a
+            href={item.primary.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "block", marginBottom: "18px" }}
+          >
+            <img
+              src={item.image.src}
+              alt={item.image.alt}
+              loading="lazy"
+              style={{
+                display: "block",
+                width: "100%",
+                aspectRatio: "16 / 9",
+                objectFit: "cover",
+                borderRadius: "6px",
+                border: `1px solid ${palette.border}`,
+              }}
+            />
+          </a>
         )}
-      </Mono>
-    </Card>
+        <h3
+          style={{
+            fontFamily: fonts.display,
+            fontSize: "20px",
+            fontWeight: 500,
+            lineHeight: 1.3,
+            color: palette.text,
+            letterSpacing: "-0.01em",
+            marginBottom: "10px",
+          }}
+        >
+          {item.title}
+        </h3>
+        <P style={{ marginBottom: "14px" }}>{item.blurb}</P>
+        <Mono>
+          <InlineLink href={item.primary.href} arrow="right">
+            {item.primary.label}
+          </InlineLink>
+          {item.secondary && (
+            <>
+              {"   ·   "}
+              <InlineLink href={item.secondary.href}>{item.secondary.label}</InlineLink>
+            </>
+          )}
+        </Mono>
+      </div>
+    </article>
   );
 }
 
@@ -702,9 +678,9 @@ export function HomePage() {
           style={{
             display: "block",
             width: "100%",
-            height: "150px",
+            height: "auto",
+            aspectRatio: "1200 / 509",
             objectFit: "cover",
-            objectPosition: "center",
             borderRadius: "12px",
             border: `1px solid ${palette.border}`,
             marginBottom: "36px",
@@ -743,7 +719,7 @@ export function HomePage() {
             <P style={{ marginTop: "4px", marginBottom: "28px" }}>
               {activeTab.intro}
             </P>
-            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <div style={{ display: "flex", flexDirection: "column" }}>
               {visible.map((it) => (
                 <ItemCard key={it.title} item={it} />
               ))}
@@ -773,7 +749,7 @@ export function HomePage() {
               boxShadow: `0 0 0 3px ${palette.navy}`,
             }}
           />
-          <Mono style={{ fontSize: "11px" }}>
+          <Mono>
             Antonio Badilla-Olivas · updated {__BUILD_DATE__}
           </Mono>
         </footer>

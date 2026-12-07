@@ -19,10 +19,10 @@ export function H1({ children, style }) {
   return (
     <h1
       style={{
-        fontFamily: fonts.display,
-        fontSize: "clamp(40px, 5.5vw, 56px)",
-        fontWeight: 700,
-        lineHeight: 1.05,
+        fontFamily: fonts.body,
+        fontSize: "clamp(32px, 4.5vw, 42px)",
+        fontWeight: 400,
+        lineHeight: 1.1,
         color: palette.text,
         marginBottom: "16px",
         letterSpacing: "-0.02em",
@@ -77,7 +77,7 @@ export function Label({ children, style }) {
     <div
       style={{
         fontFamily: fonts.mono,
-        fontSize: "10px",
+        fontSize: "11px",
         letterSpacing: "0.1em",
         textTransform: "uppercase",
         color: palette.muted,
@@ -96,7 +96,7 @@ export function Mono({ children, style }) {
     <span
       style={{
         fontFamily: fonts.mono,
-        fontSize: "12.5px",
+        fontSize: "11px",
         color: palette.muted,
         ...style,
       }}
